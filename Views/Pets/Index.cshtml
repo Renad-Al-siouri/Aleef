@@ -1,0 +1,104 @@
+﻿@model IEnumerable<Renad_FinalProject.Models.Pet>
+
+@{
+    ViewData["Title"] = "Available Pets";
+    Layout = "~/Views/Shared/_SignOutLayout.cshtml";
+}
+<style>
+    .card {
+        border-radius: 1rem; 
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            object-fit: cover;
+        }
+
+    .card-body h5 {
+        font-size: 1.2rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .card-body ul li {
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .card-footer .btn {
+        border-radius: 8px;
+        margin-bottom:10px;
+    }
+
+    .btn-primaryو.btn-outline-primary {
+        background-color: #F7855B;
+        border-color: #F7855B;
+        
+    }
+
+    .btn-primary:hover {
+            background-color: #FBE5D7;
+            color: #000;
+            border-color: #F7855B;
+        }
+   
+
+         .btn-outline-primary:hover {
+            background-color: #FBE5D7;
+            color: #000;
+        }
+</style>
+<div class="card-header text-center text-white" style="background-color: #F7855B;">
+    <h2> Pets</h2>
+</div>
+<div class="album py-5" id="pet">
+   
+    <div class="container">
+       
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-lg border-0 rounded-4">
+                        <img src="~/Images/@item.PImage" class="w-100" style="height:200px; object-fit:cover; border-bottom-left-radius:0; border-bottom-right-radius:0;" alt="@item.petName">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.petName</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li><strong>Age:</strong> @item.Age</li>
+                                <li><strong>Type:</strong> @item.petType</li>
+                                <li><strong>Gender:</strong> @item.Gender</li>
+                                <li><strong>Location:</strong> @item.Location</li>
+                                <li><strong>Description:</strong> @item.Discription</li>
+                                <li><strong>Donor Phone:</strong> @item.User.PhoneNumber</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer text-center bg-white border-0" style="margin:20px 0px">
+                            <button class="btn btn-sm btn-warning" onclick="alert('Thank you for your interest in adopting! This animal is waiting for you ❤️')"> Adoption </button>
+</div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="card-footer text-center " style="margin-top:50px">
+
+            <a asp-action="Home" asp-controller="Home" class="btn btn-secondary">Back</a>
+
+
+
+        </div>
+
+        
+    </div>
+</div>
+
+

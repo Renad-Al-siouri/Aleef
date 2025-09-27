@@ -1,0 +1,43 @@
+﻿@model Renad_FinalProject.Models.User
+
+@{
+    ViewData["Title"] = "User Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container py-5" style="min-height: 80vh; background-color: #f8f9fa;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-light border-bottom">
+                    <h3 class="mb-0 text-dark fw-bold">User Details</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-4">
+                        <dt class="col-sm-4 text-secondary">First Name:</dt>
+                        <dd class="col-sm-8 fw-semibold">@Model.FirstName</dd>
+
+                        <dt class="col-sm-4 text-secondary">Last Name:</dt>
+                        <dd class="col-sm-8 fw-semibold">@Model.LastName</dd>
+
+                        <dt class="col-sm-4 text-secondary">Email:</dt>
+                        <dd class="col-sm-8 fw-semibold">@Model.Email</dd>
+
+                        
+                        <dt class="col-sm-4 text-secondary">Phone Number:</dt>
+                        <dd class="col-sm-8 fw-semibold">@Model.PhoneNumber</dd>
+                    </dl>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@Model?.UserId" class="btn btn-outline-secondary shadow-sm rounded-3 px-4">
+                            Edit
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-dark shadow-sm rounded-3 px-4">
+                            Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

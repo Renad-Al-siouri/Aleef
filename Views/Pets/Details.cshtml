@@ -1,0 +1,78 @@
+﻿@model Renad_FinalProject.Models.Pet
+
+@{
+    ViewData["Title"] = "Pet Details";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<style>
+    body {
+        min-height: 100vh; 
+        display: flex;
+        flex-direction: column;
+    }
+
+    footer {
+        margin-top: auto; 
+
+    }
+</style>
+
+<div class="card-header text-center text-white" style="background-color: #F7855B;">
+    <h2>Pet Details</h2>
+</div>
+<div class="container my-5 d-flex justify-content-center" style="height:70vh">
+    <div class="col-md-8 col-lg-6">
+       
+        <div class="card shadow-lg border-0 rounded-4">
+            
+            
+
+            
+            <div class="card-body px-4 py-4">
+                <dl class="row">
+                    <dt class="col-sm-4 fw-bold">Image</dt>
+                    <dd class="col-sm-8">
+                        @if (!string.IsNullOrEmpty(Model.PImage))
+                        {
+                            <img src="~/Images/@Model.PImage" class="w-50" style="height:100px; object-fit:cover; border-bottom-left-radius:0; border-bottom-right-radius:0;" alt="@Model.petName">
+                        }
+                        else
+                        {
+                            <span>No image available</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold">Name</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.petName)</dd>
+
+                    <dt class="col-sm-4 fw-bold">Type</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.petType)</dd>
+
+                    <dt class="col-sm-4 fw-bold">Age</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Age)</dd>
+
+                    <dt class="col-sm-4 fw-bold">Gender</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Gender)</dd>
+
+                    <dt class="col-sm-4 fw-bold">Location</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Location)</dd>
+
+                    <dt class="col-sm-4 fw-bold">Description</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Discription)</dd>
+
+                    
+                    <dt class="col-sm-4 fw-bold">Donor Phone</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.User.PhoneNumber)</dd>
+                </dl>
+
+                
+                <div class="d-flex justify-content-center mt-4 gap-3">
+                    <a asp-action="Edit" asp-route-id="@Model?.petId" class="btn btn-warning btn-lg shadow-sm" style="width:160px;">Edit</a>
+                    <a asp-action="Dashboard" class="btn btn-secondary btn-lg shadow-sm" style="width:160px;">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

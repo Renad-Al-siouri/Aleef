@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Renad_FinalProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Available Products";
+    Layout = "~/Views/Shared/_SignOutLayout.cshtml";
+}
+<style>
+    .card {
+        border-radius: 1rem;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+            object-fit: cover;
+        }
+
+    .card-body h5 {
+        font-size: 1.2rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .card-body ul li {
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    .card-footer .btn {
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .btn-primary,
+    .btn-outline-primary {
+        background-color: #F7855B;
+        border-color: #F7855B;
+    }
+
+        .btn-primary:hover {
+            background-color: #FBE5D7;
+            color: #000;
+            border-color: #F7855B;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #FBE5D7;
+            color: #000;
+        }
+</style>
+<div class="card-header text-center text-white" style="background-color: #F7855B;">
+    <h2> Products</h2>
+</div>
+
+<div class="album py-5" id="products">
+    
+    <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-lg border-0 rounded-4">
+                        <img src="~/Images/@item.PImage" class="w-100" style="height:200px; object-fit:cover; border-bottom-left-radius:0; border-bottom-right-radius:0;" alt="@item.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Name</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li><strong>Description:</strong> @item.Description</li>
+                                <li><strong>Category:</strong> @item.Category</li>
+                                <li><strong>Price:</strong> @item.Price   $</li>
+                                <li><strong>Donor Phone:</strong> @item.User.PhoneNumber</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer text-center bg-white border-0">
+                            <button class="btn btn-sm btn-success" style="margin:20px 0px"
+                                    onclick="alert('This product has been added to your cart! 🛒') ">
+                                Add to cart
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="card-footer text-center " style="margin-top:50px">
+            
+            <a asp-action="Home" asp-controller="Home" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>
